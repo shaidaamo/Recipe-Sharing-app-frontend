@@ -2,7 +2,7 @@ import { useState, useEffect } from "react"
 import { useParams, Link, useNavigate } from "react-router"
 import { getRecipeById, createReview, deleteRecipeById, deleteReviewById } from "../services/recipeService"
 import { useAuth } from "../context/AuthContext"
-
+import { FaStar } from "react-icons/fa"
 
 
 function RecipeDetails() {
@@ -81,8 +81,6 @@ function RecipeDetails() {
     <h2>Steps</h2>
     <p>{recipe.steps}</p>
 
-    <p>Posted: {new Date(recipe.createdAt).toLocaleString()}</p>
-
     {user._id === recipe.author._id ? <>
       <button onClick={handleDeleteRecipe}>Delete Recipe</button>
       <Link to={`/recipes/${recipeId}/edit`}>Edit</Link>
@@ -90,14 +88,17 @@ function RecipeDetails() {
 
     <h2>Review</h2>
     <form onSubmit={handleSubmit}>
-      <label htmlFor="rating">Rating:</label>
-      <input
-        type="number"
-        id="rating"
-        name="rating"
-        value={formData.rating}
-        onChange={handleChange}
-      />
+      <label>Rating:</label>
+<div>
+  {[1, 2, 3, 4, 5].map((star) => (
+    <FaStar
+      key={star}
+      size={24}
+      color={star <= formData.rating ? "#ffc107" : "#ddd"}
+      onClick={() => setFormData({ ...formData, rating: star })}
+    />
+  ))}
+</div>
       <label htmlFor="reviewText">Review:</label>
       <input
         type="text"
@@ -111,10 +112,19 @@ function RecipeDetails() {
 
     {reviews.map((oneReview) =>
       <div key={oneReview._id}>
-        <p>Rating: {oneReview.rating}</p>
+        {/* <p>Rating: {oneReview.rating}</p> */}
+        <div>
+  {[1, 2, 3, 4, 5].map((star) => (
+    <FaStar
+      key={star}
+      size={20}
+      color={star <= oneReview.rating ? "#ffc107" : "#ddd"}
+    />
+  ))}
+</div>
         <p>{oneReview.reviewText}</p>
+       
         <p>By: {oneReview.owner.username}</p>
-        <p>Posted: {new Date(oneReview.createdAt).toLocaleString()}</p>
         {user._id === oneReview.owner._id ? <>
           <button onClick={() => handleDeleteReview(oneReview._id)}>Delete Review</button>
           </> : null}

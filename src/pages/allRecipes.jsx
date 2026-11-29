@@ -32,6 +32,7 @@ function AllRecipes() {
         oneRecipe.title.toLowerCase().includes(search.toLowerCase()) ? (
           <div key={oneRecipe._id}>
             <h2>{oneRecipe.title}</h2>
+            <img src={`${oneRecipe.image}`} width={300}></img> <br/>
             <Link to={`/recipes/${oneRecipe._id}`}>See more</Link>
           </div>
         ) : null
