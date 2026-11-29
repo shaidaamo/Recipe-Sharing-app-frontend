@@ -34,3 +34,8 @@ export async function createReview(recipeId, recipeBody){
 export async function deleteReviewById(recipeId,reviewId){
     const response = await api.delete(`/recipes/${recipeId}/reviews/${reviewId}`)
 }
+
+export async function getRecipeByAuthor(){
+    const response = await api.get('/recipes/my-recipes')
+    return response.data
+}
