@@ -10,6 +10,8 @@ function Navbar() {
       ? 
       (<>
       <Link to='/dashboard'>Dashboard</Link>
+      <Link to='/recipes' >All Recipes</Link>
+      <Link to='/recipes/create'>Create Recipe</Link>
       <button onClick={logout}>Sign Out</button>
       </>) : 
       (<>
