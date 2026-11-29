@@ -81,6 +81,8 @@ function RecipeDetails() {
     <h2>Steps</h2>
     <p>{recipe.steps}</p>
 
+    <p>Posted: {new Date(recipe.createdAt).toLocaleString()}</p>
+
     {user._id === recipe.author._id ? <>
       <button onClick={handleDeleteRecipe}>Delete Recipe</button>
       <Link to={`/recipes/${recipeId}/edit`}>Edit</Link>
@@ -112,6 +114,7 @@ function RecipeDetails() {
         <p>Rating: {oneReview.rating}</p>
         <p>{oneReview.reviewText}</p>
         <p>By: {oneReview.owner.username}</p>
+        <p>Posted: {new Date(oneReview.createdAt).toLocaleString()}</p>
         {user._id === oneReview.owner._id ? <>
           <button onClick={() => handleDeleteReview(oneReview._id)}>Delete Review</button>
           </> : null}

@@ -4,9 +4,9 @@ import { getAllRecipes } from "../services/recipeService"
 
 function AllRecipes() {
   const [ recipes, setRecipes ] = useState([])
+  const [ search, setSearch ] = useState("")
   const [ searchParams ] = useSearchParams()
-const category = searchParams.get("category")
-
+  const category = searchParams.get("category")
 
   async function loadRecipes(){
     const response = await getAllRecipes()
@@ -19,16 +19,23 @@ const category = searchParams.get("category")
 
   return (
     <div>
-      <h1>Recipes</h1>
+      <h1>All Recipes</h1>
+
+      <input
+        type="text"
+        placeholder="Search..."
+        onChange={(event) => setSearch(event.target.value)}
+      />
 
       {recipes.map((oneRecipe) =>
-  !category || oneRecipe.category === category ? (
-    <div key={oneRecipe._id}>
-      <h2>{oneRecipe.title}</h2>
-      <Link to={`/recipes/${oneRecipe._id}`}>See more</Link>
-    </div>
-  ) : null
-)}
+        (!category || oneRecipe.category === category) &&
+        oneRecipe.title.toLowerCase().includes(search.toLowerCase()) ? (
+          <div key={oneRecipe._id}>
+            <h2>{oneRecipe.title}</h2>
+            <Link to={`/recipes/${oneRecipe._id}`}>See more</Link>
+          </div>
+        ) : null
+      )}
     </div>
   )
 }
