@@ -1,7 +1,8 @@
 import { useState, useEffect } from "react"
 import { useParams, Link, useNavigate } from "react-router"
-import { getRecipeById, createReview, deleteRecipeById } from "../services/recipeService"
+import { getRecipeById, createReview, deleteRecipeById, deleteReviewById } from "../services/recipeService"
 import { useAuth } from "../context/AuthContext"
+
 
 
 function RecipeDetails() {
@@ -52,6 +53,13 @@ function RecipeDetails() {
   useEffect(()=>{
     loadRecipe()
   },[])
+
+
+    async function handleDeleteReview(reviewId) {
+    await deleteReviewById(recipeId,reviewId)
+     loadRecipe()
+  }
+
 
   return (
     <div>
@@ -104,6 +112,9 @@ function RecipeDetails() {
         <p>Rating: {oneReview.rating}</p>
         <p>{oneReview.reviewText}</p>
         <p>By: {oneReview.owner.username}</p>
+        {user._id === oneReview.owner._id ? <>
+          <button onClick={() => handleDeleteReview(oneReview._id)}>Delete Review</button>
+          </> : null}
       </div>
     )}
   </>
