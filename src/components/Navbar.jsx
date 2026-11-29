@@ -6,12 +6,13 @@ function Navbar() {
   return (
     <nav>
       <Link to='/'>Homepage</Link> 
+      <Link to='/recipes' >All Recipes</Link>
       {user 
       ? 
       (<>
       <Link to='/dashboard'>Dashboard</Link>
-      <Link to='/recipes' >All Recipes</Link>
       <Link to='/recipes/create'>Create Recipe</Link>
+      <Link to='/recipes/my-recipes'>My Recipes</Link>
       <button onClick={logout}>Sign Out</button>
       </>) : 
       (<>
