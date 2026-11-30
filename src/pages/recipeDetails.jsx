@@ -99,35 +99,35 @@ function RecipeDetails() {
       <Link id="edit-recipe" className="recipe-edit" to={`/recipes/${recipeId}/edit`}>Edit</Link>
     </div> : null}
       <h2 className="section-title">Review</h2>
-     { user._id !== recipe.author._id ? 
-     <form id="review-form" className="review-form" onSubmit={handleSubmit}>
-      <label>Rating:</label>
-<div className="star-rating">
-  {[1, 2, 3, 4, 5].map((star) => (
-    <FaStar
-      key={star}
-      className="star-input"
-      size={24}
-      color={star <= formData.rating ? "#ffc107" : "#ddd"}
-      onClick={() => setFormData({ ...formData, rating: star })}
-    />
-  ))}
-</div>
-      <label htmlFor="reviewText">Review:</label>
-      <input
-        className="review-input"
-        type="text"
-        id="reviewText"
-        name="reviewText"
-        value={formData.reviewText}
-        onChange={handleChange}
-      />
-      <button id="create-review" className="review-submit" type="submit">Create Review</button>
-    </form>
-     
-     
-     : <p>no Reviews Yet</p>}
+     {user && user._id !== recipe.author?._id && (
+  <form id="review-form" className="review-form" onSubmit={handleSubmit}>
+    <label>Rating:</label>
+    <div className="star-rating">
+      {[1, 2, 3, 4, 5].map((star) => (
+        <FaStar
+          key={star}
+          className="star-input"
+          size={24}
+          color={star <= formData.rating ? "#ffc107" : "#ddd"}
+          onClick={() => setFormData({ ...formData, rating: star })}
+        />
+      ))}
+    </div>
 
+    <label htmlFor="reviewText">Review:</label>
+    <input
+      className="review-input"
+      type="text"
+      id="reviewText"
+      name="reviewText"
+      value={formData.reviewText}
+      onChange={handleChange}
+    />
+    <button id="create-review" className="review-submit" type="submit">Create Review</button>
+  </form>
+)}
+
+{recipe.reviews?.length === 0 && <p>No reviews yet</p>}
 
 
    
