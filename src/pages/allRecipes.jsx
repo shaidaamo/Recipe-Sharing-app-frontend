@@ -20,13 +20,13 @@ function AllRecipes() {
   return (
     <div>
       <h1>All Recipes</h1>
-
+      <Link to='/'> ← To Categories</Link> <br/><br/>
       <input
         type="text"
         placeholder="Search..."
         onChange={(event) => setSearch(event.target.value)}
       />
-
+      
       {recipes.map((oneRecipe) =>
         (!category || oneRecipe.category === category) &&
         oneRecipe.title.toLowerCase().includes(search.toLowerCase()) ? (
