@@ -39,6 +39,6 @@ export async function getRecipeByAuthor(){
     const response = await api.get('/recipes/my-recipes')
     return response.data
 }
-export function getImageUrl(filename){
+}export function getImageUrl(filename){
     return api.getUri({ url: `/uploads/${filename}` })
 }
