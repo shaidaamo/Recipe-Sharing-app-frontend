@@ -127,35 +127,32 @@ function RecipeDetails() {
   </form>
 )}
 
-{recipe.reviews?.length === 0 && <p>No reviews yet</p>}
-
-
-   
-    
 
     <div id="review-list" className="review-list">
-    {reviews.map((oneReview) =>
+  {reviews.length > 0 ? (
+    reviews.map((oneReview) => (
       <div key={oneReview._id} className="review-card">
-        {/* <p>Rating: {oneReview.rating}</p> */}
         <div className="review-stars">
-  {[1, 2, 3, 4, 5].map((star) => (
-    <FaStar
-      key={star}
-      size={20}
-      color={star <= oneReview.rating ? "#ffc107" : "#ddd"}
-    />
-  ))}
-</div>
+          {[1, 2, 3, 4, 5].map((star) => (
+            <FaStar
+              key={star}
+              size={20}
+              color={star <= oneReview.rating ? "#ffc107" : "#ddd"}
+            />
+          ))}
+        </div>
         <p className="review-text">{oneReview.reviewText}</p>
-       
-        <p className="review-author">By: {oneReview.owner.username}</p>
-         <p className="review-time">Posted: {new Date(oneReview.createdAt).toLocaleString()}</p>
-        {user._id === oneReview.owner._id ? <>
+        <p className="review-author">By: {oneReview.owner?.username}</p>
+        <p className="review-time">Posted: {new Date(oneReview.createdAt).toLocaleString()}</p>
+        {user && user._id === oneReview.owner?._id ? (
           <button className="review-delete" onClick={() => handleDeleteReview(oneReview._id)}>Delete Review</button>
-          </> : null}
+        ) : null}
       </div>
-    )}
-    </div>
+    ))
+  ) : (
+    <p>No reviews yet</p>
+  )}
+</div>
   </>
   : null}
   
