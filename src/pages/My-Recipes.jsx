@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { getRecipeByAuthor } from '../services/recipeService'
+import { getRecipeByAuthor,getImageUrl } from '../services/recipeService'
 import { useAuth } from '../context/AuthContext'
 import { Link } from "react-router"
          
@@ -26,7 +26,7 @@ function MyRecipes() {
           <div key={one._id}>
            
             <h2>{one.title}</h2>
-             <img src={`${one.image}`} width={300}></img>
+              <img src={getImageUrl(one.image)} width={300}></img>
             <Link to={`/recipes/${one._id}`}>See More</Link>
           </div>
         ))

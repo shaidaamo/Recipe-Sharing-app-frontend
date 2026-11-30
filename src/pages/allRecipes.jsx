@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react"
 import { Link, useSearchParams } from "react-router"
-import { getAllRecipes } from "../services/recipeService"
+import { getAllRecipes,getImageUrl } from "../services/recipeService"
 
 function AllRecipes() {
   const [ recipes, setRecipes ] = useState([])
@@ -32,7 +32,7 @@ function AllRecipes() {
         oneRecipe.title.toLowerCase().includes(search.toLowerCase()) ? (
           <div key={oneRecipe._id}>
             <h2>{oneRecipe.title}</h2>
-            <img src={`${oneRecipe.image}`} width={300}></img> <br/>
+            <img src={getImageUrl(oneRecipe.image)} width={300}></img> <br/>
             <Link to={`/recipes/${oneRecipe._id}`}>See more</Link>
           </div>
         ) : null

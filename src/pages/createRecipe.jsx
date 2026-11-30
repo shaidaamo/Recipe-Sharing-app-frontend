@@ -3,26 +3,37 @@ import { useNavigate } from "react-router"
 import { createRecipe } from "../services/recipeService"
 
 function CreateRecipe() {
+ 
   const [ formData, setFormData ] = useState({
+    
   title:'',
   description:'',
   ingredients:'',  
   steps:'',
   cookTime:'',
-  category:'', 
-  image:'',
-  author:''})
+  category:''})
   const navigate = useNavigate()
 
   function handleChange(event){
     setFormData({...formData, [event.target.name]:event.target.value})
   }
-
+ const [submitting, setSubmitting] = useState(false);
+ const [image, setImage] = useState(null);
   async function handleSubmit(event){
-    event.preventDefault()
+   
+  event.preventDefault()
 
-    const response = await createRecipe(formData)
-    navigate('/recipes')
+  const data = new FormData()
+  data.append("title", formData.title)
+  data.append("description", formData.description)
+  data.append("ingredients", formData.ingredients)
+  data.append("steps", formData.steps)
+  data.append("cookTime", formData.cookTime)
+  data.append("category", formData.category)
+  if (image) data.append("image", image)
+
+  await createRecipe(data)
+  navigate('/recipes')
   }
   return (
     <div>
@@ -89,14 +100,14 @@ function CreateRecipe() {
     <option value="Dessarts">Dessert</option>
   </select>
 
-  <label htmlFor="image">Image URL:</label>
-  <input
-    type="string"
-    id="image"
-    name="image"
-    value={formData.image}
-    onChange={handleChange}
-  />
+  <label htmlFor="image">Image:</label>
+<input
+          id="image"
+          name="image"
+          type="file"
+          accept="image/*"
+          onChange={(event) => setImage(event.target.files[0] ?? null)}
+        />
 
         <button>Create Recipe</button>
       </form>
