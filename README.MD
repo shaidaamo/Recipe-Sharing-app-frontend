@@ -18,9 +18,9 @@ React, React Router, React Icons, and a custom CSS theme. The frontend connects 
 
 ## Live Application
 
-- **Frontend:** Deployed frontend
-- **Backend API:** Deployed Backend
-- **Backend Repository:** https://github.com/shaidaamo/Recipe-Sharing-app-backend
+- **Frontend:** [Deployed frontend](https://recipe-sharing-app-frontend.netlify.app/)
+- **Backend API:** [Deployed Backend](https://recipe-sharing-app-backend-a5lk.onrender.com/)
+- **Backend Repository:** [Backend Repository](https://github.com/shaidaamo/Recipe-Sharing-app-backend)
 
 ## Screenshots
 
@@ -86,8 +86,7 @@ Install the following before running the project:
 
 - node.js
 
-The backend API has to be working. LINK TO THE BACKEND API
-
+[The backend API has to be working.](https://recipe-sharing-app-backend-a5lk.onrender.com/)
 ## Installation
 
 ### 1. Clone the repository
